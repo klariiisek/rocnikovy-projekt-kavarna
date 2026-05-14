@@ -1,0 +1,30 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Nealko nápoje - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:index' %}" class="back-link">← Zpět na úvodní stránku</a>
+
+<h1>Nealko nápoje</h1>
+<p style="margin-bottom: 2rem; color: #666;">Přehled nealkoholických nápojů v nabídce kavárny.</p>
+
+{% if nealko_napoje %}
+<div class="grid">
+    {% for nealko in nealko_napoje %}
+    <div class="card">
+        <h3>{{ nealko.nazev }}</h3>
+        <p><strong>Cena:</strong> {{ nealko.cena }} Kč</p>
+        <p><strong>Objem:</strong> {{ nealko.objem_ml }} ml</p>
+        {% if nealko.popis %}
+        <p style="color: #666;">{{ nealko.popis }}</p>
+        {% endif %}
+        <a href="{% url 'katalog:detail_nealka' nealko.pk %}">Podrobnosti</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>V databázi nejsou zatím žádné nealko nápoje.</p>
+</div>
+{% endif %}
+{% endblock %}

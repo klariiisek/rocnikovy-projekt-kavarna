@@ -1,0 +1,31 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}{{ nealko.nazev }} - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:seznam_nealka' %}" class="back-link">← Zpět na nealko nápoje</a>
+
+<div class="detail-section">
+    <h1>{{ nealko.nazev }}</h1>
+    <div class="detail-info">
+        <div class="info-item">
+            <div class="info-label">Cena:</div>
+            <div class="info-value"><strong>{{ nealko.cena }} Kč</strong></div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Objem:</div>
+            <div class="info-value">{{ nealko.objem_ml }} ml</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Kavárna:</div>
+            <div class="info-value">{{ nealko.kavarna.nazev }}</div>
+        </div>
+    </div>
+    {% if nealko.popis %}
+    <div style="margin-top: 1.5rem;">
+        <h3 style="color: #8b4513;">Popis:</h3>
+        <p style="color: #666; line-height: 1.8;">{{ nealko.popis }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}{{ napoj.nazev }} - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:seznam_napoju' %}" class="back-link">← Zpět na seznam nápojů</a>
+
+<div class="detail-section">
+    <h1>{{ napoj.nazev }}</h1>
+    
+    <div class="detail-info">
+        <div class="info-item">
+            <div class="info-label">Typ:</div>
+            <div class="info-value">{{ napoj.get_typ_display }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Cena:</div>
+            <div class="info-value" style="font-size: 1.3rem; color: #8b4513;"><strong>{{ napoj.cena }} Kč</strong></div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Dostupný v:</div>
+            <div class="info-value"><a href="{% url 'katalog:detail_kavarny' %}" style="color: #8b4513;">{{ napoj.kavarna.nazev }}</a></div>
+        </div>
+    </div>
+    
+    {% if napoj.popis %}
+    <div style="margin-top: 1.5rem;">
+        <h3 style="color: #8b4513;">Popis:</h3>
+        <p style="color: #666; line-height: 1.8;">{{ napoj.popis }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<h2 style="color: #8b4513; margin-bottom: 1rem;">Objednávky tohoto nápoje:</h2>
+{% if objednavky %}
+<table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+    <thead>
+        <tr style="background: #8b4513; color: white;">
+            <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Datum</th>
+            <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Počet porcí</th>
+            <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Cena</th>
+            <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Barista</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for objednavka in objednavky %}
+        <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 1rem;">{{ objednavka.datum_objednavky }}</td>
+            <td style="padding: 1rem;">{{ objednavka.pocet_porci }}</td>
+            <td style="padding: 1rem;"><strong>{{ objednavka.celkova_cena }} Kč</strong></td>
+            <td style="padding: 1rem;">
+                {% if objednavka.barista %}
+                    <a href="{% url 'katalog:detail_baristy' objednavka.barista.pk %}" style="color: #8b4513;">{{ objednavka.barista.jmeno }} {{ objednavka.barista.prijmeni }}</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Zatím nejsou žádné objednávky tohoto nápoje.</p>
+{% endif %}
+{% endblock %}

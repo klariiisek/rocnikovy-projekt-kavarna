@@ -1,0 +1,73 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}{{ kavarna.nazev }} - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:index' %}" class="back-link">← Zpět na úvodní stránku</a>
+
+<div class="detail-section">
+    <h1>{{ kavarna.nazev }}</h1>
+    
+    <div class="detail-info">
+        <div class="info-item">
+            <div class="info-label">Město:</div>
+            <div class="info-value">{{ kavarna.mesto }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Adresa:</div>
+            <div class="info-value">{{ kavarna.adresa }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Otevírací doba:</div>
+            <div class="info-value">{{ kavarna.otevira_se }} - {{ kavarna.zatvira_se }}</div>
+        </div>
+        {% if kavarna.telefon %}
+        <div class="info-item">
+            <div class="info-label">Telefon:</div>
+            <div class="info-value">{{ kavarna.telefon }}</div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<h2 style="color: #8b4513; margin-bottom: 1rem;">Nápoje v nabídce:</h2>
+{% if napoje %}
+<div class="grid">
+    {% for napoj in napoje %}
+    <div class="card">
+        <h3>{{ napoj.nazev }}</h3>
+        <p><strong>Typ:</strong> {{ napoj.get_typ_display }}</p>
+        <p><strong>Cena:</strong> {{ napoj.cena }} Kč</p>
+        {% if napoj.popis %}
+        <p style="color: #666; font-style: italic;">{{ napoj.popis|truncatewords:20 }}</p>
+        {% endif %}
+        <a href="{% url 'katalog:detail_napoje' napoj.pk %}">Podrobnosti</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Žádné nápoje nejsou v systému.</p>
+{% endif %}
+
+<h2 style="color: #8b4513; margin-top: 2rem; margin-bottom: 1rem;">Baristé v kavárně:</h2>
+{% if baristy %}
+<div class="grid">
+    {% for barista in baristy %}
+    <div class="card">
+        <h3>{{ barista.jmeno }} {{ barista.prijmeni }}</h3>
+        <p><strong>Datum narození:</strong> {{ barista.datum_narozeni }}</p>
+        <p><strong>Datum nástupu:</strong> {{ barista.datum_nastupu }}</p>
+        {% if barista.email %}
+        <p><strong>Email:</strong> {{ barista.email }}</p>
+        {% endif %}
+        {% if barista.telefon %}
+        <p><strong>Telefon:</strong> {{ barista.telefon }}</p>
+        {% endif %}
+        <a href="{% url 'katalog:detail_baristy' barista.pk %}">Podrobnosti</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>V kavárně nejsou přiřazeni žádní baristé.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Kaváren - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:index' %}" class="back-link">← Zpět na úvodní stránku</a>
+
+<h1>Všechny naše kaváren</h1>
+<p style="margin-bottom: 2rem; color: #666;">Celkem: <strong>{{ kavarny.count }}</strong> káveren</p>
+
+{% if kavarny %}
+<div class="grid">
+    {% for kavarna in kavarny %}
+    <div class="card">
+        <h3>{{ kavarna.nazev }}</h3>
+        
+        <div class="detail-info">
+            <div class="info-item">
+                <div class="info-label">Město:</div>
+                <div class="info-value">{{ kavarna.mesto }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Adresa:</div>
+                <div class="info-value">{{ kavarna.adresa }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Otevírací doba:</div>
+                <div class="info-value">{{ kavarna.otevira_se }} - {{ kavarna.zatvira_se }}</div>
+            </div>
+            {% if kavarna.telefon %}
+            <div class="info-item">
+                <div class="info-label">Telefon:</div>
+                <div class="info-value">{{ kavarna.telefon }}</div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <a href="{% url 'katalog:detail_kavarny' kavarna.pk %}">Podrobnosti</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>V systému nejsou žádné kaváren.</p>
+</div>
+{% endif %}
+{% endblock %}

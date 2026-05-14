@@ -1,0 +1,45 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Nápoje - Kavárna{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog:index' %}" class="back-link">← Zpět na úvodní stránku</a>
+
+<h1>Všechny nápoje</h1>
+<p style="margin-bottom: 2rem; color: #666;">Celkem: <strong>{{ napoje.count }}</strong> nápojů</p>
+
+{% if napoje %}
+<div class="grid">
+    {% for napoj in napoje %}
+    <div class="card">
+        <h3>{{ napoj.nazev }}</h3>
+        
+        <div class="detail-info">
+            <div class="info-item">
+                <div class="info-label">Typ:</div>
+                <div class="info-value">{{ napoj.get_typ_display }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Cena:</div>
+                <div class="info-value"><strong>{{ napoj.cena }} Kč</strong></div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Kavárna:</div>
+                <div class="info-value">{{ napoj.kavarna.nazev }}</div>
+            </div>
+        </div>
+        
+        {% if napoj.popis %}
+        <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">{{ napoj.popis }}</p>
+        {% endif %}
+        
+        <a href="{% url 'katalog:detail_napoje' napoj.pk %}">Podrobnosti</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>V systému nejsou žádné nápoje.</p>
+</div>
+{% endif %}
+{% endblock %}

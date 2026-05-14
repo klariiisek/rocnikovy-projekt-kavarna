@@ -1,0 +1,50 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Úvodní stránka - Kavárna{% endblock %}
+
+{% block content %}
+<h1>Vítejte v naší kavárně</h1>
+<p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666; max-width: 800px;">
+    Tato aplikace slouží jako databáze jedné konkrétní kavárny. Najdeš tu její informace, nabídku nápojů, baristy i přehled objednávek.
+</p>
+
+<div class="grid" style="margin-bottom: 2rem;">
+    <div class="stat-box">
+        <div class="number">{{ pocet_kavaren }}</div>
+        <div class="label">Kavárna</div>
+    </div>
+    <div class="stat-box">
+        <div class="number">{{ pocet_napoju }}</div>
+        <div class="label">Nápojů</div>
+    </div>
+    <div class="stat-box">
+        <div class="number">{{ pocet_nealko }}</div>
+        <div class="label">Nealko nápojů</div>
+    </div>
+    <div class="stat-box">
+        <div class="number">{{ pocet_baristu }}</div>
+        <div class="label">Baristů</div>
+    </div>
+    <div class="stat-box">
+        <div class="number">{{ pocet_objednavek }}</div>
+        <div class="label">Objednávek</div>
+    </div>
+</div>
+
+{% if kavarna %}
+<div class="card">
+    <h2>{{ kavarna.nazev }}</h2>
+    <p><strong>Město:</strong> {{ kavarna.mesto }}</p>
+    <p><strong>Adresa:</strong> {{ kavarna.adresa }}</p>
+    <p><strong>Otevírací doba:</strong> {{ kavarna.otevira_se }} - {{ kavarna.zatvira_se }}</p>
+    {% if kavarna.telefon %}
+    <p><strong>Telefon:</strong> {{ kavarna.telefon }}</p>
+    {% endif %}
+    <a href="{% url 'katalog:detail_kavarny' %}">Více informací o kavárně</a>
+</div>
+{% else %}
+<div class="card">
+    <p>V databázi zatím není vložena žádná kavárna.</p>
+</div>
+{% endif %}
+{% endblock %}
